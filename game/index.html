@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOONFISH MARKET — a lake that pays by moonlight</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="lake" width="1280" height="720"></canvas>
+
+  <!-- top-left ledger -->
+  <header id="ledger" class="panel">
+    <h1>MOONFISH <span>MARKET</span></h1>
+    <p class="tag">the lake pays by moonlight</p>
+    <div class="ledger-grid">
+      <div><label>DAY</label><strong id="ui-day">1</strong></div>
+      <div><label>TIME</label><strong id="ui-clock">18:00</strong></div>
+      <div><label>SKY</label><strong id="ui-weather">Clear dusk</strong></div>
+      <div><label>COINS</label><strong id="ui-coins" class="gold">40</strong></div>
+      <div><label>CAUGHT</label><strong id="ui-caught">0 fish</strong></div>
+      <div><label>BUCKET</label><strong id="ui-bucket" class="gold">0c</strong></div>
+    </div>
+    <div id="quest">
+      <label>TODAY'S ORDER</label>
+      <p id="ui-quest">Earn 150c from the lake</p>
+      <div class="bar"><i id="ui-quest-fill"></i></div>
+      <small id="ui-quest-progress">0 / 150c · reward 60c</small>
+    </div>
+  </header>
+
+  <!-- right catch log -->
+  <aside id="log-panel" class="panel">
+    <h2>CATCH LOG <span id="ui-species-count">0 / 14 species</span></h2>
+    <ul id="ui-log"><li class="empty">No fish yet. The moon is listening…</li></ul>
+    <div id="day-worth">
+      <label>WHAT TODAY WAS WORTH</label>
+      <strong id="ui-day-worth">0c earned · best —</strong>
+    </div>
+  </aside>
+
+  <!-- centre prompt / bite cue -->
+  <div id="prompt"></div>
+  <div id="toast"></div>
+
+  <!-- reel fight tension -->
+  <section id="fight" class="hidden">
+    <div id="fight-head">
+      <strong id="fight-name">Something is on the line!</strong>
+      <span id="fight-pattern">it pulls in bursts</span>
+    </div>
+    <label class="fight-label">LINE TENSION — hold to reel, ease off before it snaps</label>
+    <div id="tension-track">
+      <div id="tension-safe"></div>
+      <div id="tension-fill"></div>
+      <div id="tension-needle"></div>
+    </div>
+    <label class="fight-label">FISH TIREDNESS</label>
+    <div id="progress-track"><div id="progress-fill"></div></div>
+  </section>
+
+  <!-- bottom action bar -->
+  <nav id="actions">
+    <div id="bait-box">
+      <label>BAIT</label>
+      <div id="bait-row"></div>
+    </div>
+    <button id="btn-cast" class="big">🎣 CAST <small>hold Space, release</small></button>
+    <button id="btn-shop">🏮 MARKET <small>B</small></button>
+    <button id="btn-log">📖 SPECIES <small>L</small></button>
+    <button id="btn-sell">🪣 SELL BUCKET <small id="sell-value">0c</small></button>
+    <button id="btn-sound" title="sound on/off">🔊</button>
+  </nav>
+
+  <p id="controls-hint">Mouse aims · hold <b>Space / mouse</b> to charge &amp; cast · tap on the <b>!</b> to hook · hold to reel, release to save the line</p>
+
+  <!-- catch card -->
+  <section id="catch-card" class="modal hidden">
+    <div class="card">
+      <p id="catch-rarity">COMMON</p>
+      <canvas id="catch-fish" width="340" height="170"></canvas>
+      <h2 id="catch-name">Dusk Minnow</h2>
+      <p id="catch-flavour"></p>
+      <div class="catch-stats">
+        <div><label>WEIGHT</label><strong id="catch-weight">0.4 kg</strong></div>
+        <div><label>MARKET PRICE</label><strong id="catch-price" class="gold">12c</strong></div>
+        <div><label>CAUGHT TODAY</label><strong id="catch-count">1 fish</strong></div>
+      </div>
+      <div class="card-buttons">
+        <button id="btn-keep" class="big">🪣 KEEP IN BUCKET</button>
+        <button id="btn-release">🌙 RELEASE (+luck)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- market / shop -->
+  <section id="shop" class="modal hidden">
+    <div class="card wide">
+      <h2>🏮 THE NIGHT MARKET</h2>
+      <p class="sub">Sell the bucket, then spend it before the moon does. &nbsp;·&nbsp; Coins: <strong id="shop-coins" class="gold">40</strong> &nbsp;·&nbsp; Bucket: <strong id="shop-bucket" class="gold">0c</strong></p>
+      <div id="shop-items"></div>
+      <div class="card-buttons">
+        <button id="btn-shop-sell" class="big">🪣 SELL WHOLE BUCKET</button>
+        <button id="btn-shop-close">BACK TO THE LAKE <small>Esc</small></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- species collection -->
+  <section id="species" class="modal hidden">
+    <div class="card wide">
+      <h2>📖 SPECIES OF MOONLAKE <span id="species-count"></span></h2>
+      <p class="sub">Fourteen fish keep this lake. The last one only rises for a full moon and a brave line.</p>
+      <div id="species-grid"></div>
+      <div class="card-buttons"><button id="btn-species-close" class="big">BACK TO THE LAKE <small>Esc</small></button></div>
+    </div>
+  </section>
+
+  <!-- day summary -->
+  <section id="day-end" class="modal hidden">
+    <div class="card">
+      <h2 id="day-end-title">🌙 DAY 1 — THE LEDGER CLOSES</h2>
+      <div id="day-end-body"></div>
+      <div class="card-buttons"><button id="btn-next-day" class="big">☀️ START THE NEXT DUSK</button></div>
+    </div>
+  </section>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
